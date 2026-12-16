@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11102b">
+  <meta name="description" content="Маленькая пиксельная игра-путешествие по нашим воспоминаниям.">
+  <title>Наши маленькие моменты ❤️</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Наши маленькие моменты">
+      <span class="brand-heart">♥</span>
+      <span><b>НАШИ МАЛЕНЬКИЕ МОМЕНТЫ</b><small>ОДНА ИСТОРИЯ · ДВА ГЛАВНЫХ ГЕРОЯ</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="world-label" id="worldLabel">МИР 1 · СНЕЖНЫЙ ЛЕС</span>
+      <button class="icon-button" id="soundButton" aria-label="Включить или выключить звук" title="Звук">♫</button>
+      <button class="icon-button" id="pauseButton" aria-label="Пауза" title="Пауза">Ⅱ</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">МАЛЕНЬКОЕ ПУТЕШЕСТВИЕ ДЛЯ МАМЫ</p>
+        <h1>Пойдём собирать <em>наши моменты.</em></h1>
+        <p class="intro-copy">Пробегай уровни, собирай звёздочки и открывай двенадцать глав нашей истории.</p>
+      </div>
+      <div class="stats">
+        <div><span class="stat-label">ЗВЁЗДЫ</span><b>★ <span id="starCount">000</span></b></div>
+        <div><span class="stat-label">ГЛАВЫ</span><b><span id="chapterCount">0</span>/12</b></div>
+        <div><span class="stat-label">ЖИЗНИ</span><b class="lives" id="lives">♥ ♥ ♥</b></div>
+        <div><span class="stat-label">СЕРДЕЧКИ</span><b class="heart-stat">♥ <span id="heartCount">0</span>/12</b></div>
+      </div>
+    </section>
+
+    <section class="game-card" aria-label="Игровое поле">
+      <div class="game-hud">
+        <span class="hud-world" id="hudWorld">УРОВЕНЬ 1-1</span>
+        <span class="hud-month" id="hudMonth">ЯНВАРЬ · ГЛАВА 01</span>
+        <span class="hud-progress"><span id="hudProgress">0%</span> ПУТИ</span>
+      </div>
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="game" width="960" height="540" aria-label="Игра-платформер. Управляйте мальчиком и проходите уровни."></canvas>
+        <div class="canvas-vignette"></div>
+        <div class="game-toast" id="toast">НАЙДИ ПЕРВУЮ ЗВЁЗДОЧКУ ✦</div>
+        <button class="interact-button" id="interactButton">↑ ОТКРЫТЬ ВОСПОМИНАНИЕ</button>
+        <div class="mobile-controls" aria-label="Экранное управление">
+          <div class="move-controls">
+            <button data-control="left" aria-label="Влево">◀</button>
+            <button data-control="right" aria-label="Вправо">▶</button>
+          </div>
+          <button class="jump-control" data-control="jump" aria-label="Прыжок">▲</button>
+        </div>
+        <div class="pause-overlay" id="pauseOverlay">
+          <div class="pause-card"><span>Ⅱ</span><b>ПАУЗА</b><small>Можно немного передохнуть</small><button id="resumeButton">ПРОДОЛЖИТЬ</button></div>
+        </div>
+      </div>
+      <div class="timeline-wrap">
+        <div class="timeline-top"><span>КАЛЕНДАРЬ НАШИХ МОМЕНТОВ</span><span id="timelineHint">12 ГЛАВ · 1 ИСТОРИЯ</span></div>
+        <div class="timeline" id="timeline"></div>
+      </div>
+      <div class="game-bottom"><span>← → / A D — ДВИЖЕНИЕ</span><span>ПРОБЕЛ / ↑ — ПРЫЖОК</span><span>↑ РЯДОМ С ГЛАВОЙ — ОТКРЫТЬ</span></div>
+    </section>
+
+    <section class="photo-album" aria-label="Фотоальбом наших воспоминаний">
+      <div class="album-heading">
+        <p class="eyebrow">НАШ ФОТОАЛЬБОМ</p>
+        <h2>Моменты, которые хочется сохранить. ❤️</h2>
+        <p>Каждая фотография — маленькая часть нашей общей истории.</p>
+      </div>
+      <div class="album-grid">
+        <figure><img src="photos/moment-01.jpg" alt="Семейное фото за столом" loading="lazy"><figcaption>Наши уютные моменты</figcaption></figure>
+        <figure><img src="photos/moment-02.jpg" alt="Мама и сын вместе" loading="lazy"><figcaption>Рядом с тобой</figcaption></figure>
+        <figure><img src="photos/moment-03.jpg" alt="Мама целует сына" loading="lazy"><figcaption>Самые тёплые объятия</figcaption></figure>
+        <figure><img src="photos/moment-04.jpg" alt="Братья вместе" loading="lazy"><figcaption>Братская поддержка</figcaption></figure>
+        <figure><img src="photos/moment-05.jpg" alt="Совместное фото в бассейне" loading="lazy"><figcaption>Весёлые приключения</figcaption></figure>
+        <figure><img src="photos/moment-06.jpg" alt="Мама и сын в школьный день" loading="lazy"><figcaption>Важные дни</figcaption></figure>
+        <figure><img src="photos/moment-07.jpg" alt="Семейное фото в школе" loading="lazy"><figcaption>Наша команда</figcaption></figure>
+        <figure><img src="photos/moment-08.jpg" alt="Семья отдыхает в бассейне" loading="lazy"><figcaption>Отдых вместе</figcaption></figure>
+        <figure><img src="photos/moment-09.jpg" alt="Новогоднее семейное фото" loading="lazy"><figcaption>Новогоднее настроение</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="below">
+      <div class="story-copy">
+        <p class="eyebrow">НАША ИСТОРИЯ</p>
+        <h2>Каждый месяц — новое приключение.</h2>
+        <p>Впереди двенадцать маленьких глав. В первых девяти уже спрятаны наши настоящие фотографии, а остальные главы будут ждать новых воспоминаний.</p>
+      </div>
+      <aside class="guide">
+        <div class="guide-title"><span>✦</span> КАК ИГРАТЬ</div>
+        <p><kbd>←</kbd> <kbd>→</kbd> или <kbd>A</kbd> <kbd>D</kbd> — идти</p>
+        <p><kbd>ПРОБЕЛ</kbd> или <kbd>↑</kbd> — прыгать</p>
+        <p>Собирай золотые звёзды и добирайся до светящихся ворот.</p>
+        <p>У ворот нажми <kbd>↑</kbd>, чтобы открыть главу.</p>
+      </aside>
+    </section>
+    <footer>СОЗДАНО С ЛЮБОВЬЮ <span>♥</span> · ЭТО НАШ МАЛЕНЬКИЙ МИР</footer>
+  </main>
+
+  <div class="modal-backdrop" id="memoryModal" aria-hidden="true">
+    <section class="modal memory-card" role="dialog" aria-modal="true" aria-labelledby="memoryTitle">
+      <button class="modal-close" data-close aria-label="Закрыть">×</button>
+      <p class="eyebrow" id="memoryEyebrow">ГЛАВА 01 · ЯНВАРЬ</p>
+      <h2 id="memoryTitle">Самое начало</h2>
+      <p class="memory-text" id="memoryText"></p>
+      <div class="memory-photo" id="memoryPhotoWrap" hidden>
+        <img id="memoryPhoto" src="" alt="Наше семейное воспоминание">
+        <small id="memoryPhotoCaption">Один из наших любимых моментов ❤️</small>
+      </div>
+      <div class="photo-placeholder" id="memoryPhotoEmpty" hidden><span>♥</span><b>ЭТА ГЛАВА ЕЩЁ ЖДЁТ СВОЁ ФОТО</b><small>Здесь появится ещё одно наше воспоминание ❤️</small></div>
+      <div class="memory-actions"><span id="memoryReward">✦ ГЛАВА ОТКРЫТА</span><button class="gold-button" id="memoryContinue">ДАЛЬШЕ ПО ПУТИ →</button></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop heart-backdrop" id="heartModal" aria-hidden="true">
+    <section class="modal heart-message-card" role="dialog" aria-modal="true" aria-labelledby="heartMessageTitle">
+      <button class="modal-close" data-close aria-label="Закрыть">×</button>
+      <div class="heart-pop">♥</div>
+      <p class="eyebrow" id="heartMessageEyebrow">СЕКРЕТНОЕ ПОСЛАНИЕ</p>
+      <h2 id="heartMessageTitle">Маленькое напоминание</h2>
+      <p class="heart-message-text" id="heartMessageText"></p>
+      <div class="heart-message-foot">ЕЩЁ ОДНО СЕРДЕЧКО ДЛЯ МАМЫ ♥</div>
+      <button class="gold-button wide" id="heartContinue">ПРОДОЛЖИТЬ ПУТЬ</button>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="calendarModal" aria-hidden="true">
+    <section class="modal calendar-card" role="dialog" aria-modal="true" aria-labelledby="calendarTitle">
+      <button class="modal-close" data-close aria-label="Закрыть">×</button>
+      <p class="eyebrow">ДВЕНАДЦАТЬ МАЛЕНЬКИХ ИСТОРИЙ</p><h2 id="calendarTitle">Календарь воспоминаний</h2>
+      <p class="calendar-copy">Каждый месяц — новая остановка на нашем пути.</p>
+      <div class="calendar-list" id="calendarList"></div>
+      <button class="gold-button wide" data-close>ВЕРНУТЬСЯ В ИГРУ</button>
+    </section>
+  </div>
+
+  <div class="modal-backdrop ending-backdrop" id="endingModal" aria-hidden="true">
+    <section class="letter-finale" role="dialog" aria-modal="true" aria-labelledby="endingTitle">
+      <div class="finale-sparkles" aria-hidden="true">✦　✧　✦　✧　✦</div>
+      <p class="eyebrow finale-eyebrow">ТЫ ПРОШЁЛ НАШУ ИСТОРИЮ</p>
+      <h2 id="endingTitle">Для самой лучшей мамы ❤️</h2>
+      <p class="finale-hint">В конце этого путешествия тебя ждёт кое-что особенное…</p>
+      <div class="envelope-scene" id="envelopeScene">
+        <div class="envelope-shadow"></div>
+        <div class="envelope">
+          <div class="envelope-paper-peek"><span>Мамочке</span><b>♥</b></div>
+          <div class="envelope-back"></div>
+          <div class="envelope-front"></div>
+          <div class="envelope-flap"></div>
+          <div class="envelope-seal">♥</div>
+        </div>
+      </div>
+      <button class="gold-button open-letter-button" id="openLetterButton">ОТКРЫТЬ КОНВЕРТ ♥</button>
+      <article class="letter-paper" id="letterPaper" aria-hidden="true">
+        <div class="letter-topline">✦　ПИСЬМО ДЛЯ МАМЫ　✦</div>
+        <h3>Мамочка, родная!</h3>
+        <p>Спасибо тебе за всё, что ты для меня делаешь. За твою заботу, терпение, доброту и поддержку. За то, что всегда стараешься сделать мою жизнь лучше, даже когда я этого сразу не замечаю.</p>
+        <p>Я хочу, чтобы ты чаще улыбалась, чтобы у тебя всё получалось, чтобы рядом были хорошие люди, а поводов для радости становилось всё больше.</p>
+        <p>Пусть каждый день приносит тебе тепло, спокойствие и счастье. А я обещаю стараться чаще радовать тебя, помогать и говорить, как сильно я тебя люблю.</p>
+        <p class="letter-last">Ты у меня самая лучшая. Спасибо, что ты есть. ❤️</p>
+        <div class="letter-signature">С любовью, твой сын <span>♥</span></div>
+        <button class="gold-button restart-letter-button" id="restartButton">ПРОЙТИ ЕЩЁ РАЗ ↻</button>
+      </article>
+      <button class="finale-close" data-close aria-label="Закрыть финал">×</button>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
